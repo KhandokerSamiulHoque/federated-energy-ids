@@ -7,10 +7,21 @@ from PIL import Image, ImageDraw, ImageFont
 
 FONT_PATH = Path(r"C:\Windows\Fonts\arial.ttf")
 BOLD_FONT_PATH = Path(r"C:\Windows\Fonts\arialbd.ttf")
+FALLBACK_FONT = "DejaVuSans.ttf"
+FALLBACK_BOLD_FONT = "DejaVuSans-Bold.ttf"
 
 
-def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(BOLD_FONT_PATH if bold else FONT_PATH), size)
+def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Arial where it exists (Windows), then DejaVu Sans, then Pillow's built-in font."""
+    candidates = (
+        (str(BOLD_FONT_PATH), FALLBACK_BOLD_FONT) if bold else (str(FONT_PATH), FALLBACK_FONT)
+    )
+    for candidate in candidates:
+        try:
+            return ImageFont.truetype(candidate, size)
+        except OSError:
+            continue
+    return ImageFont.load_default(size=size)
 
 
 def bar_chart(

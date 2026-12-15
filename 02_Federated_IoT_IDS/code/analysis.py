@@ -1,4 +1,4 @@
-"""Paper 2: true parameter-averaged federated logistic IDS on NSL-KDD."""
+"""True parameter-averaged federated logistic IDS on NSL-KDD."""
 
 from __future__ import annotations
 

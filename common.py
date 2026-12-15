@@ -1,4 +1,4 @@
-"""Shared, deterministic analysis utilities for the six-paper package."""
+"""Shared, deterministic analysis utilities."""
 
 from __future__ import annotations
 
