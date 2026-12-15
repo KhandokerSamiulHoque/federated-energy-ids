@@ -11,7 +11,9 @@ These are benchmarks for distributed (federated) AI that detects network attacks
 | `poisoning_study/` | Five-seed model-poisoning study on 5 non-IID clients (Dirichlet split over attack families, alpha 0.35), where one attacker sends reversed updates scaled by 5 | Under attack, accuracy is **0.251** for FedAvg and **0.401** for clipped FedAvg, while **coordinate median holds 0.757**, matching the no-attack baseline of **0.755** |
 
 ## Reproduce
-1. Download NSL-KDD. The official source is the University of New Brunswick (https://www.unb.ca/cic/datasets/nsl.html). The code reads the GitHub mirror archive `NSL-KDD-Dataset-master.zip` from [CONFIRM: mirror used, likely https://github.com/jmnwong/NSL-KDD-Dataset].
+The pinned packages need Python 3.12 or newer (numpy 2.5.2 and scipy 1.18.0 require it).
+
+1. Download NSL-KDD. The official source is the University of New Brunswick (https://www.unb.ca/cic/datasets/nsl.html). The code reads a GitHub mirror archive named `NSL-KDD-Dataset-master.zip` that holds `KDDTrain+.txt` and `KDDTest+.txt`. The SHA-256 of the archive used here is in `02_Federated_IoT_IDS/results/analysis_summary.json` (`archive_sha256`), so a download can be checked against it.
 2. Place `NSL-KDD-Dataset-master.zip` in `data/`.
 3. Run:
 ```bash
